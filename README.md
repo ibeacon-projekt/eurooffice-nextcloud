@@ -1,12 +1,12 @@
 ![euro_Office](https://codeberg.org/euro_Office/artwork/raw/branch/main/assets/banner.png)
 
-# ![](screenshots/document.png) Euro-Office app for Nextcloud
+# ![](screenshots/document.png) euro_Office app for Nextcloud
 
 > **Disclaimer:** euro_Office is an independent open-source fork hosted on Codeberg and is not affiliated with, endorsed by, or controlled by any of the upstream projects or integration providers referenced in this repository (including ONLYOFFICE, Ascensio System SIA, and others). euro_Office is entirely separate from "Euro-Office" (a GitHub organization associated with Nextcloud and IONOS). euro_Office maintains its own development roadmap, release cycle, and support channels.
 >
 All meaningful pull requests from ONLYOFFICE and Euro-Office on GitHub have been reviewed and, where applicable, synced into this fork. An automated watch is in place that continuously monitors and integrates relevant upstream developments.
 
-This app enables users to edit office documents from [Nextcloud](https://nextcloud.com) using Euro-Office Docs packaged as Document Server
+This app enables users to edit office documents from [Nextcloud](https://nextcloud.com) using euro_Office Docs packaged as Document Server
 
 ## Features ✨
 
@@ -38,37 +38,37 @@ The app allows to:
 - **SLIDE**: POTM, POTX, PPSM, PPSX, PPTM, PPTX
 - **PDF**: PDF
 
-## Installing Euro-Office Docs 📦
+## Installing euro_Office Docs 📦
 
-You will need an instance of Euro-Office Docs (Document Server) that is resolvable and connectable both from Nextcloud and any end clients. Euro-Office Document Server must also be able to POST to Nextcloud directly.
+You will need an instance of euro_Office Docs (Document Server) that is resolvable and connectable both from Nextcloud and any end clients. euro_Office Document Server must also be able to POST to Nextcloud directly.
 
-Euro-Office Document Server and Nextcloud can be installed either on different computers, or on the same machine. If you use one machine, set up a custom port for Document Server as by default both Euro-Office Document Server and Nextcloud work on port 80.
+euro_Office Document Server and Nextcloud can be installed either on different computers, or on the same machine. If you use one machine, set up a custom port for Document Server as by default both euro_Office Document Server and Nextcloud work on port 80.
 
 
-## Installing Euro-Office app for Nextcloud 📥
+## Installing euro_Office app for Nextcloud 📥
 
 The Nextcloud administrator can install the app from the in-built application market.
 For that go to the user name and select **Apps**.
 
-After that find **Euro-Office** in the list of available applications and install it.
+After that find **euro_Office** in the list of available applications and install it.
 
 If the server with the Nextcloud installed does not have an Internet access, or if you need it for some other reason, the administrator can install the application manually.
-To start using Euro-Office Document Server with Nextcloud, the following steps must be performed:
+To start using euro_Office Document Server with Nextcloud, the following steps must be performed:
 
 1. Go to the Nextcloud server _apps/_ directory (or some other directory [used](https://docs.nextcloud.com/server/latest/admin_manual/apps_management.html#using-custom-app-directories)):
     ```bash
     cd apps/
     ```
-2. Get the Euro-Office app for Nextcloud.
+2. Get the euro_Office app for Nextcloud.
 There are several ways to do that:
 
     a. Download the latest signed version from the official store for [Nextcloud](https://apps.nextcloud.com/apps/eurooffice).
 
-    b. Or you can download the latest signed version from the application [release page](https://github.com/Euro-Office/eurooffice-nextcloud/releases) on GitHub.
+    b. Or you can download the latest signed version from the application [release page](https://codeberg.org/euro_Office/eurooffice-nextcloud/releases) on GitHub.
 
     c. Or you can clone the application source code and compile it yourself:
     ```bash
-    git clone https://github.com/Euro-Office/eurooffice-nextcloud.git eurooffice
+    git clone https://codeberg.org/euro_Office/eurooffice-nextcloud.git eurooffice
     cd eurooffice
     git submodule update --init --recursive
     ```
@@ -85,44 +85,44 @@ There are several ways to do that:
     ```bash
     chown -R www-data:www-data eurooffice
     ```
-6. In Nextcloud open the `~/settings/apps/disabled` page with _Not enabled_ apps by administrator and click _Enable_ for the **Euro-Office** application.
+6. In Nextcloud open the `~/settings/apps/disabled` page with _Not enabled_ apps by administrator and click _Enable_ for the **euro_Office** application.
 
-## Configuring Euro-Office app for Nextcloud 🛠️
+## Configuring euro_Office app for Nextcloud 🛠️
 
-There are three ways to configure Euro-Office integration settings in Nextcloud.
+There are three ways to configure euro_Office integration settings in Nextcloud.
 
 ### User interface (UI)
 
 Settings can be modified directly via the Nextcloud admin panel.
 
-For example, in Nextcloud open the `~/settings/admin/eurooffice` page with administrative settings for **Euro-Office** section.
-Enter the following address to connect Euro-Office Document Server:
+For example, in Nextcloud open the `~/settings/admin/eurooffice` page with administrative settings for **euro_Office** section.
+Enter the following address to connect euro_Office Document Server:
 
 ```
 https://<documentserver>/
 ```
 
-Where the **documentserver** is the name of the server with the Euro-Office Document Server installed.
+Where the **documentserver** is the name of the server with the euro_Office Document Server installed.
 The address must be accessible for the user browser and from the Nextcloud server.
-The Nextcloud server address must also be accessible from Euro-Office Document Server for correct work.
+The Nextcloud server address must also be accessible from euro_Office Document Server for correct work.
 
-Sometimes your network configuration might not allow the requests between installed Nextcloud and Euro-Office Document Server using the public addresses.
-The _Advanced server settings_ allows to set the Euro-Office Document Server address for internal requests from Nextcloud server and the returning Nextcloud address for the internal requests from Euro-Office Document Server.
+Sometimes your network configuration might not allow the requests between installed Nextcloud and euro_Office Document Server using the public addresses.
+The _Advanced server settings_ allows to set the euro_Office Document Server address for internal requests from Nextcloud server and the returning Nextcloud address for the internal requests from euro_Office Document Server.
 You need to enter them in the appropriate fields.
 
-Starting from version 7.2, JWT is enabled by default and the secret key is generated automatically to restrict the access to Euro-Office Docs and for security reasons and data integrity.
+Starting from version 7.2, JWT is enabled by default and the secret key is generated automatically to restrict the access to euro_Office Docs and for security reasons and data integrity.
 Specify your own **Secret key** in the Nextcloud administrative configuration.
-In the Euro-Office Docs config file, specify the same secret key and enable the validation.
+In the euro_Office Docs config file, specify the same secret key and enable the validation.
 
 ### occ commands
 
-Use the occ commands to set Euro-Office settings for Nextcloud in the following way:
+Use the occ commands to set euro_Office settings for Nextcloud in the following way:
 
 ```sh
 php occ config:app:set eurooffice {setting_key} --value={setting_value}
 ```
 
-where `{setting_key}` is the key of the Euro-Office integration setting, and `{setting_value}` is the corresponding value.
+where `{setting_key}` is the key of the euro_Office integration setting, and `{setting_value}` is the corresponding value.
 
 ### config.php
 
@@ -134,7 +134,7 @@ Directly define settings in the `config/config.php` file under the `'eurooffice'
 )
 ```
 
-where `{setting_key}` is the key of the Euro-Office integration setting, and `{setting_value}` is the corresponding value.
+where `{setting_key}` is the key of the euro_Office integration setting, and `{setting_value}` is the corresponding value.
 
 The tables below list all available Nextcloud settings along with the supported configuration methods.
 
@@ -142,16 +142,16 @@ The tables below list all available Nextcloud settings along with the supported 
 
 | Setting key                 | UI name / Description                                                                                                                                                                                                                | Example                                                                   | UI | occ | config.php |
 |-----------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|----|-----|------------|
-| `demo`                      | Connect to demo Euro-Office Docs server                                                                                                                                                                                               | -                                                                         | +  | -   | -          |
-| `DocumentServerUrl`         | Euro-Office Docs address<br /><br />The connector uses this setting from the `config.php` file if no value is specified in the application configuration via UI or occ command.                                                       | "http://\<documentserver>/"                                               | +  | +   | +          |
-| `DocumentServerInternalUrl` | Euro-Office Docs address for internal requests from the server<br /><br />The connector uses this setting from the `config.php` file if no value is specified in the application configuration via UI or occ command.                 | "http://<internal_url>/"                                                  | +  | +   | +          |
+| `demo`                      | Connect to demo euro_Office Docs server                                                                                                                                                                                               | -                                                                         | +  | -   | -          |
+| `DocumentServerUrl`         | euro_Office Docs address<br /><br />The connector uses this setting from the `config.php` file if no value is specified in the application configuration via UI or occ command.                                                       | "http://\<documentserver>/"                                               | +  | +   | +          |
+| `DocumentServerInternalUrl` | euro_Office Docs address for internal requests from the server<br /><br />The connector uses this setting from the `config.php` file if no value is specified in the application configuration via UI or occ command.                 | "http://<internal_url>/"                                                  | +  | +   | +          |
 | `StorageUrl`                | Nextcloud address available from document server                                                                                                                                                                                     | "http://\<storage_url>/"                                                  | +  | +   | +          |
 | `jwt_secret`                | Secret key (leave blank to disable)                                                                                                                                                                                                  | "your_secret_key"                                                         | +  | +   | +          |
 | `jwt_header`                | JWT header                                                                                                                                                                                                                           | "AuthorizationJWT"                                                        | +  | +   | +          |
-| `sameTab`                   | Open file in the same tab<br /><br />The **Open in Euro-Office** action will be added to the file context menu. You can specify this action as default and it will be used when the file name is clicked for the selected file types. | false                                                                     | +  | +   | -          |
+| `sameTab`                   | Open file in the same tab<br /><br />The **Open in euro_Office** action will be added to the file context menu. You can specify this action as default and it will be used when the file name is clicked for the selected file types. | false                                                                     | +  | +   | -          |
 | `enableSharing`             | Enable sharing<br /><br />If you forcibly enable this setting  via occ command, the editors will be opened in a new tab even when `sameTab === true`, which is not the intended behavior.                                            | true                                                                      | +  | +   | -          |
-| `preview`                   | Use Euro-Office to generate a document preview                                                                                                                                                                                        | true                                                                      | +  | +   | -          |
-| `advanced`                  | Provide advanced document permissions using Euro-Office Docs                                                                                                                                                                          | true                                                                      | +  | +   | -          |
+| `preview`                   | Use euro_Office to generate a document preview                                                                                                                                                                                        | true                                                                      | +  | +   | -          |
+| `advanced`                  | Provide advanced document permissions using euro_Office Docs                                                                                                                                                                          | true                                                                      | +  | +   | -          |
 | `cronChecker`               | Enable background connection check to the editors                                                                                                                                                                                    | true                                                                      | +  | +   | -          |
 | `emailNotifications`        | Enable e-mail notifications                                                                                                                                                                                                          | true                                                                      | +  | +   | -          |
 | `versionHistory`            | Keep metadata for each version once the document is edited                                                                                                                                                                           | true                                                                      | +  | +   | -          |
@@ -195,7 +195,7 @@ The tables below list all available Nextcloud settings along with the supported 
 
 ## Checking the connection ☑️
 
-You can check the connection to Euro-Office Document Server by using the following occ command:
+You can check the connection to euro_Office Document Server by using the following occ command:
 
 `occ eurooffice:documentserver --check`
 
@@ -217,28 +217,28 @@ The Advanced tab allows you to grant additional access rights only to those user
 * The browser invokes the `create` method in the `/lib/Controller/EditorController.php` controller.
 This method adds the copy of the file from the assets folder to the folder the user is currently in.
 
-* Or, when opening an existing file, the user navigates to it within Nextcloud and selects the **Open in Euro-Office** menu option.
+* Or, when opening an existing file, the user navigates to it within Nextcloud and selects the **Open in euro_Office** menu option.
 
 * A new browser tab is opened and the `index` method of the `/lib/Controller/EditorController.php` controller is invoked.
 
 * The app prepares a JSON object with the following properties:
 
-  * **url** - the URL that Euro-Office Document Server uses to download the document;
-  * **callbackUrl** - the URL that Euro-Office Document Server informs about status of the document editing;
-  * **documentServerUrl** - the URL that the client needs to respond to Euro-Office Document Server (can be set at the administrative settings page);
-  * **key** - the etag to instruct Euro-Office Document Server whether to download the document again or not;
+  * **url** - the URL that euro_Office Document Server uses to download the document;
+  * **callbackUrl** - the URL that euro_Office Document Server informs about status of the document editing;
+  * **documentServerUrl** - the URL that the client needs to respond to euro_Office Document Server (can be set at the administrative settings page);
+  * **key** - the etag to instruct euro_Office Document Server whether to download the document again or not;
 
 * Nextcloud takes this object and constructs a page from `templates/editor.php` template, filling in all of those values so that the client browser can load up the editor.
 
-* The client browser makes a request for the javascript library from Euro-Office Document Server and sends Euro-Office Document Server the DocEditor configuration with the above properties.
+* The client browser makes a request for the javascript library from euro_Office Document Server and sends euro_Office Document Server the DocEditor configuration with the above properties.
 
-* Then Euro-Office Document Server downloads the document from Nextcloud and the user begins editing.
+* Then euro_Office Document Server downloads the document from Nextcloud and the user begins editing.
 
-* Euro-Office Document Server sends a POST request to the _callbackUrl_ to inform Nextcloud that a user is editing the document.
+* euro_Office Document Server sends a POST request to the _callbackUrl_ to inform Nextcloud that a user is editing the document.
 
 * When all users and client browsers are done with editing, they close the editing window.
 
-* After 10 seconds of inactivity, Euro-Office Document Server sends a POST to the _callbackUrl_  letting Nextcloud know that the clients have finished editing the document and closed it.
+* After 10 seconds of inactivity, euro_Office Document Server sends a POST to the _callbackUrl_  letting Nextcloud know that the clients have finished editing the document and closed it.
 
 * Nextcloud downloads the new version of the document, replacing the old one.
 
@@ -252,7 +252,7 @@ When the _Log-in credentials, save in session_ authentication type is used, the 
 
 * If you are using a self-signed certificate for your **Document Server**, Nextcloud will not validate such a certificate and will not allow connection to/from **Document Server**. This issue can be solved in two ways.
 
-    You can check the '**Disable certificate verification (insecure)**' box on the Euro-Office administration page, Server settings section, within your Nextcloud.
+    You can check the '**Disable certificate verification (insecure)**' box on the euro_Office administration page, Server settings section, within your Nextcloud.
 
     Another option is to change the Nextcloud config file manually. Locate the Nextcloud config file (_/nextcloud/config/config.php_) and open it. Insert the following section to it:
 
@@ -267,9 +267,9 @@ When the _Log-in credentials, save in session_ authentication type is used, the 
 
 * If the editors don't open or save documents after a period of proper functioning, the reason can be a problem in changing network settings or disabling any relevant services, or issues with the SSL certificate.
 
-    To solve this, we added an asynchronous background task which runs on the server to check availability of the editors. It allows testing the connection between your **Nextcloud instance** and **Euro-Office Document Server**, namely availability of server addresses and the validity of the JWT secret are being checked.
+    To solve this, we added an asynchronous background task which runs on the server to check availability of the editors. It allows testing the connection between your **Nextcloud instance** and **euro_Office Document Server**, namely availability of server addresses and the validity of the JWT secret are being checked.
 
-    If any issue is detected, the Euro-Office app for Nextcloud (consequently, the ability to create and open files) will be disabled. As a Nextcloud admin, you will get the corresponding notification.
+    If any issue is detected, the euro_Office app for Nextcloud (consequently, the ability to create and open files) will be disabled. As a Nextcloud admin, you will get the corresponding notification.
 
     This option allows you to avoid issues when the server settings become incorrect and require changes.
 
@@ -284,5 +284,5 @@ When the _Log-in credentials, save in session_ authentication type is used, the 
 
 * When accessing a document without download permission, file printing and using the system clipboard are not available. Copying and pasting within the editor is available via buttons in the editor toolbar and in the context menu.
 
-* When a file is opened for editing in Euro-Office while being simultaneously edited in other tools, changes may be overwritten or lost. To avoid conflicts and ensure smooth collaboration, we recommend using the Temporary File Lock application: https://apps.nextcloud.com/apps/files_lock. This helps prevent parallel editing and safeguards your work.
+* When a file is opened for editing in euro_Office while being simultaneously edited in other tools, changes may be overwritten or lost. To avoid conflicts and ensure smooth collaboration, we recommend using the Temporary File Lock application: https://apps.nextcloud.com/apps/files_lock. This helps prevent parallel editing and safeguards your work.
 

@@ -274,21 +274,23 @@ class CallbackController extends Controller {
             return new JSONResponse(["message" => $this->trans->t("Invalid request")], Http::STATUS_BAD_REQUEST);
         }
 
+        // Validate JWT header only if Document Server secret is configured
+        // The doc parameter already validates the request signature
         if (!empty($this->appConfig->getDocumentServerSecret())) {
             $header = $this->request->getHeader($this->appConfig->jwtHeader());
-            if (empty($header)) {
-                $this->logger->error("Download empty without jwt");
-                return new JSONResponse(["message" => $this->trans->t("Access denied")], Http::STATUS_FORBIDDEN);
-            }
+            if (!empty($header)) {
+                // If header is present, validate it
+                $header = substr((string) $header, strlen("Bearer "));
 
-            $header = substr((string) $header, strlen("Bearer "));
-
-            try {
-                $decodedHeader = \Firebase\JWT\JWT::decode($header, new \Firebase\JWT\Key($this->appConfig->getDocumentServerSecret(), "HS256"));
-            } catch (\UnexpectedValueException $e) {
-                $this->logger->error("Download empty with invalid jwt", ["exception" => $e]);
-                return new JSONResponse(["message" => $this->trans->t("Access denied")], Http::STATUS_FORBIDDEN);
+                try {
+                    $decodedHeader = \Firebase\JWT\JWT::decode($header, new \Firebase\JWT\Key($this->appConfig->getDocumentServerSecret(), "HS256"));
+                } catch (\UnexpectedValueException $e) {
+                    $this->logger->error("Download empty with invalid jwt", ["exception" => $e]);
+                    return new JSONResponse(["message" => $this->trans->t("Access denied")], Http::STATUS_FORBIDDEN);
+                }
             }
+            // If header is empty but doc parameter is valid, allow the request
+            // This handles cases where Document Server sends the token in the doc parameter only
         }
 
         $templatePath = TemplateManager::getEmptyTemplatePath("default", ".docx");
